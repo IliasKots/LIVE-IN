@@ -63,6 +63,27 @@ test('verified account receives exact package metadata with a short-lived URL; n
   assert.ok(!JSON.stringify(d.calls.logs).includes('X-Amz'));
 });
 
+test('Flag Rush delivers the verified Windows release and keeps pending packages unavailable', async () => {
+  const release = {
+    gameId: 'flag-rush', platform: 'windows-x64', version: '1.0.8', bucket: 'playlivetiktok-games',
+    filename: 'flag-rush-windows-x64-1.0.8.zip',
+    objectKey: 'flag-rush/1.0.8/flag-rush-windows-x64-1.0.8.zip', sizeBytes: 70628505,
+    sha256: 'd115d52adb9aeeded36e8a0a35a100fba19bfc1a0dc908c85ad488b4c40367f8',
+    executablePath: 'Flag Rush - Tiktok Live Game.exe',
+  };
+  const ready = deps({ findReadyRelease: async () => release });
+  const { response, body } = await call(release.gameId, ready);
+  assert.equal(response.status, 200);
+  for (const field of ['gameId', 'version', 'sizeBytes', 'sha256', 'executablePath']) {
+    assert.equal(body[field], release[field], field);
+  }
+  assert.equal(ready.calls.signed[0].key, release.objectKey);
+  assert.equal((await call(release.gameId, deps())).response.status, 409);
+  assert.equal((await call(release.gameId, ready, undefined, request('{}', null))).response.status, 401);
+  const unverified = deps({ getUser: async () => ({ emailConfirmedAt: null }) });
+  assert.equal((await call(release.gameId, unverified)).response.status, 403);
+});
+
 test('missing, invalid or expired sessions get 401 with no package information', async () => {
   for (const token of [null, 'expired-token']) {
     const d = deps();
@@ -145,7 +166,7 @@ test('executable paths follow the launcher rules exactly', () => {
   for (const bad of ['/Game.exe', 'a\\b.exe', 'C:Game.exe', '../Game.exe', 'a/./b.exe', 'CON.exe', 'LPT1.exe', 'Game.exe ',
     ' Game.exe', 'Ga%20me.exe', 'Game?.exe', 'dir./Game.exe']) assert.ok(!isSafeRelativePath(bad), bad);
   assert.equal(validateRelease({ ...SQUID, sizeBytes: '102772100' }, SQUID.gameId, readDownloadConfig(ENV)).sizeBytes, 102772100);
-  assert.equal(KNOWN_GAME_IDS.length, 7);
+  assert.equal(KNOWN_GAME_IDS.length, 8);
 });
 
 test('the official AWS SDK presigns a plain, host-only GET for the exact private object (offline)', async () => {
