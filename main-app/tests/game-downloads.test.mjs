@@ -84,6 +84,24 @@ test('Flag Rush delivers the verified Windows release and keeps pending packages
   assert.equal((await call(release.gameId, unverified)).response.status, 403);
 });
 
+test('a verified account can download the ready Tower Battle Windows release', async () => {
+  const release = {
+    gameId: 'tower-battle', platform: 'windows-x64', version: '1.0.1', bucket: 'playlivetiktok-games',
+    filename: 'tower-battle-windows-x64-1.0.1.zip',
+    objectKey: 'tower-battle/1.0.1/tower-battle-windows-x64-1.0.1.zip', sizeBytes: 46680612,
+    sha256: 'f6a379830d4739bc4761ac7aed7748cd9054cdc6e1a511fee8bbff2c38db1c8b',
+    executablePath: 'Battle Towers Live.exe',
+  };
+  const d = deps({ findReadyRelease: async (id, platform) =>
+    id === release.gameId && platform === release.platform ? release : null });
+  const { response, body } = await call(release.gameId, d);
+  assert.equal(response.status, 200);
+  for (const field of ['gameId', 'version', 'sizeBytes', 'sha256', 'executablePath']) {
+    assert.equal(body[field], release[field], field);
+  }
+  assert.equal(d.calls.signed[0].key, release.objectKey);
+});
+
 test('missing, invalid or expired sessions get 401 with no package information', async () => {
   for (const token of [null, 'expired-token']) {
     const d = deps();
@@ -166,7 +184,7 @@ test('executable paths follow the launcher rules exactly', () => {
   for (const bad of ['/Game.exe', 'a\\b.exe', 'C:Game.exe', '../Game.exe', 'a/./b.exe', 'CON.exe', 'LPT1.exe', 'Game.exe ',
     ' Game.exe', 'Ga%20me.exe', 'Game?.exe', 'dir./Game.exe']) assert.ok(!isSafeRelativePath(bad), bad);
   assert.equal(validateRelease({ ...SQUID, sizeBytes: '102772100' }, SQUID.gameId, readDownloadConfig(ENV)).sizeBytes, 102772100);
-  assert.equal(KNOWN_GAME_IDS.length, 8);
+  assert.equal(KNOWN_GAME_IDS.length, 9);
 });
 
 test('the official AWS SDK presigns a plain, host-only GET for the exact private object (offline)', async () => {

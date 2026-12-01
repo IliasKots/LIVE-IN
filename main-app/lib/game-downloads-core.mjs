@@ -6,7 +6,7 @@ import { randomUUID } from 'node:crypto';
 
 export const KNOWN_GAME_IDS = Object.freeze([
   'red-vs-blue', 'disco-tiktok-live', 'squid-game-tiktok-live', 'world-cup-country-battle',
-  'driverush-live', 'score-goal', 'spacecrafts-race', 'flag-rush',
+  'driverush-live', 'score-goal', 'spacecrafts-race', 'flag-rush', 'tower-battle',
 ]);
 export const PLATFORM = 'windows-x64';
 const MAX_PACKAGE_BYTES = 2 * 1024 * 1024 * 1024;
