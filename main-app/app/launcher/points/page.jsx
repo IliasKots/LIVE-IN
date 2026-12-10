@@ -1,3 +1,5 @@
+import { redirect } from 'next/navigation';
+import { PLAYLIVE_POINT_PACKS } from '@/lib/points-catalog.mjs';
 import { createClient } from '@/lib/supabase/server';
 import { getPointAccount } from '@/lib/points-core.mjs';
 import { pointsEnabled } from '@/lib/points';
@@ -12,6 +14,11 @@ import { PURCHASE_UUID } from '@/lib/points-purchases-core.mjs';
 export const dynamic = 'force-dynamic';
 export default async function PointsPage({ searchParams }) {
   const params = await searchParams;
+  if (process.env.VERCEL_ENV === 'preview' && process.env.PLAYLIVE_PREVIEW_POINTS_SHOP_URL && !params?.intent) {
+    const shop = new URL(process.env.PLAYLIVE_PREVIEW_POINTS_SHOP_URL);
+    if (PLAYLIVE_POINT_PACKS.some(pack => pack.id === params?.pack)) shop.searchParams.set('pack', params.pack);
+    redirect(shop.href);
+  }
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   let balance = null;
