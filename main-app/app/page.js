@@ -1,6 +1,8 @@
 import { PLAYLIVE_POINT_PACKS } from "@/lib/points-catalog.mjs";
 import Mix from "./components/Mix";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 const games = [
   ["Tower Battle", "tower-battle.png", "Teams race to reach 500 points first."],
   ["Disco", "disco.png", "Viewers become dancers in a neon nightclub."],

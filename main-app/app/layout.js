@@ -40,28 +40,25 @@ export const metadata = {
     ],
     apple: "/apple-touch-icon.png",
   },
-  alternates: {
-    canonical: "/", // Tells Google this is the absolute authority link
-  },
   openGraph: {
     type: "website",
     url: "https://www.playlivetiktok.com",
-    title: "Live In - Interactive TikTok Live Games",
+    title: "PlayLive - Interactive TikTok Live Games",
     description: "Boost engagement, gifts, and watch time with interactive TikTok LIVE games. Racing, battles, and more.", // Aligned description
     images: [
       {
-        url: "/og-image.jpg", // Kept relative to metadataBase
-        width: 1200,
-        height: 630,
-        alt: "Live In TikTok Live Games Dashboard",
+        url: "/playlive-launcher-preview.webp", // Kept relative to metadataBase
+        width: 1600,
+        height: 900,
+        alt: "PlayLive Windows launcher",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Live In - TikTok Live Games",
+    title: "PlayLive - TikTok Live Games",
     description: "Boost engagement, gifts, and watch time with interactive TikTok LIVE games.",
-    images: ["/twitter-image.jpg"],
+    images: ["/playlive-launcher-preview.webp"],
   },
 };
 
