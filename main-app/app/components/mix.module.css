@@ -1,0 +1,189 @@
+.page {
+  --ink:#19152d; --iris:#5137cb; --line:#d5cfe3;
+  --gutter:max(5vw,calc((100vw - 1180px)/2));
+  color:var(--ink); background:#faf9ff;
+  font-family:inherit; font-size:16px; line-height:1.5;
+}
+:where(.page) :where(h1,h2,h3,p) {margin:0}
+.page :is(a,button,summary):focus-visible {outline:3px solid #e86c36;outline-offset:3px}
+.hero {
+  display:grid; grid-template-columns:1fr .94fr; gap:clamp(20px,4vw,64px);
+  align-items:center; padding:clamp(32px,5vw,70px) var(--gutter);
+  background:radial-gradient(ellipse at 90% 30%,#d1c6ff,transparent 58%),linear-gradient(130deg,#fff1ed,#f3edff);
+  border-bottom:1px solid var(--line);
+}
+.rate { display:block; margin-block:12px; color:#a51d31; }
+.heroCopy { min-width:0; }
+.hero h1 { margin:0 0 16px; max-width:15ch; font-size:clamp(40px,4.7vw,74px); line-height:1.04; letter-spacing:-.06em; }
+.hero h1 span { color:var(--iris); white-space:nowrap; }
+.heroCopy>p { max-width:48ch; font-size:clamp(16px,1.3vw,19px); }
+.hero small { display:block; font-size:13px; color:#565064; }
+.heroCopy>small { margin-top:10px; }
+.hero .actions { justify-content:flex-start; }
+.spotlight {
+  overflow:hidden; min-width:0; margin:0; color:white; background:#201b32;
+  border:1px solid #362e49; border-radius:20px; box-shadow:0 20px 48px -20px #21103970;
+}
+.spotlight img {
+  display:block; width:100%; height:auto; aspect-ratio:16/10;
+  object-fit:contain; background:radial-gradient(ellipse at center,#524963,#1d192b);
+}
+.spotlight figcaption {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px}
+.spotlight strong {font-size:clamp(21px,2vw,28px);letter-spacing:-.04em}
+.spotlight p {color:#d7cfe8;font-size:14px}
+.spotlight a {
+  display:grid;place-items:center;flex:none;width:44px;height:44px;
+  color:white;background:#393246;border:1px solid #685d79;border-radius:50%;
+  font-size:22px;text-decoration:none;
+}
+.spotlight a:hover {background:#524463}
+.packs .pointsIntro {margin-top:12px;max-width:60ch;color:#554d64}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero h1{max-width:18ch}.hero .actions{justify-content:stretch}.spotlight{width:min(100%,520px);justify-self:center}}
+.actions,.heading,.filters,.summary,.foot,.foot nav {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.actions {justify-content:center;margin-top:24px}
+.actions a,.summary a {display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:13px 20px;font-weight:700;text-decoration:none;border-radius:9px}
+.actions a {
+  min-height: 48px;
+  border: 2px solid;
+}
+.actions .primary {
+  background: #4228ac;
+  border-color: #4228ac;
+  color: #fff;
+}
+.actions .secondary {
+  background: #fff;
+  border-color: #574781;
+  color: #382569;
+}
+.actions .primary:hover { background: #321b89; border-color: #321b89; }
+.actions .secondary:hover { background: #f0ebff; border-color: #382569; }
+.actions a:focus-visible { outline: 3px solid #25154f; outline-offset: 3px; }
+.page a:hover {text-decoration:underline;text-underline-offset:3px}
+.packs,.games {padding:clamp(30px,4vw,62px) var(--gutter);scroll-margin-top:94px}
+.heading,.summary,.foot {justify-content:space-between}
+.heading h2 {font-size:clamp(26px,3vw,43px);line-height:1.15;letter-spacing:-.05em}
+.heading>span {color:#625d70;font-size:14px}
+.options {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:22px 0 0}
+.page button {font:inherit;cursor:pointer;color:inherit}
+.options button {display:grid;justify-items:start;padding:clamp(14px,2vw,28px);border:1px solid var(--line);border-radius:12px;background:white;text-align:left}
+.options button[aria-pressed=true] {background:var(--iris);color:white;border-color:var(--iris)}
+.packName {
+  display:flex; align-items:center; justify-content:space-between; width:100%;
+  text-transform:capitalize; font-weight:650;
+}
+.packName i {
+  display:grid; place-items:center; width:18px; height:18px;
+  border:1px solid #9487ad; border-radius:50%; font:700 12px/1 system-ui;
+}
+.options button[aria-pressed=true] .packName i {color:var(--iris);background:white;border-color:white}
+.options button strong {font-size:clamp(23px,3vw,45px);line-height:1.1;letter-spacing:-.06em;margin-top:20px}
+.options button:hover {border-color:#66529c;box-shadow:0 3px 12px #29145214}
+.packPrice {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  align-self:end; width:100%; gap:4px 8px; margin-top:17px; padding-top:12px;
+  border-top:1px solid #c8bfdc;
+}
+.packPrice small {font-size:12px;font-weight:650}
+.packs .packNote {margin:9px 0 16px;color:#625d70;font-size:12px}
+.summary {padding:16px 20px;background:#eeebf7;border-radius:12px}
+.summary a {background:var(--ink);color:white}
+.summary p {display:grid;gap:2px}
+.summary p span {color:#5e596a;font-size:14px}
+.games {background:#191624;color:#fffbff}.filters button {border:1px solid #777185;background:transparent;padding:7px 14px;border-radius:18px}
+.filters button[aria-pressed=true] {background:#e2d9ff;color:#211733}
+.grid {margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.grid article {overflow:hidden;border-radius:12px;background:#322c44}
+.grid img {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#211e2c}
+.grid article div {padding:18px 20px 21px}.grid p {color:#ded9e9;font-size:14px}.grid h3 {font-size:21px;letter-spacing:-.035em;margin-bottom:4px}
+.previewLink {
+  padding:6px 0; margin-top:8px; border:0; background:transparent;
+  color:#f1e9ff; text-decoration:underline; text-underline-offset:4px;
+}
+.preview {
+  padding:0; width:min(660px,92vw); max-height:90dvh; border:1px solid #585066;
+  border-radius:16px; background:#211c30; color:white; box-shadow:0 15px 70px #08071570;
+}
+.preview::backdrop {background:#100c20bb}
+.dialogBody {padding:16px}
+.dialogBody .heading {margin-bottom:14px}
+.dialogBody button {border:1px solid #938ba0;border-radius:6px;background:#322b40;padding:8px 14px}
+.grid article {border:1px solid #443e53}
+.foot nav {gap:4px 16px}
+.foot a {padding-block:6px;text-underline-offset:3px}
+.foot {padding:26px var(--gutter);font-size:14px}.foot strong {font-size:23px}.foot a {color:inherit}
+@media(min-width:741px) and (max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:740px){.options {grid-template-columns:repeat(3,minmax(0,1fr))}.grid {grid-template-columns:repeat(2,minmax(0,1fr))}.hero br {display:none}}
+@media(max-width:480px){.hero h1 {font-size:clamp(37px,9vw,45px)}.actions {display:grid}.options {grid-template-columns:repeat(2,minmax(0,1fr))}.options button:last-child {grid-column:span 2}.grid {grid-template-columns:1fr}.summary a {width:100%}.filters {gap:6px}}
+
+@media(max-width:360px){
+  .actions a {font-size:14px;padding-inline:12px;gap:8px}
+}
+
+@media(max-width:600px){
+  .options {grid-template-columns:1fr;gap:6px}
+  .options button {
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;
+    align-items:center;column-gap:8px;padding:12px 14px;
+  }
+  .packName {justify-content:flex-start;gap:8px;grid-row:1 / span 2}
+  .packName i {order:-1;flex:none}
+  .options button strong {grid-column:2;grid-row:1;margin:0;font-size:23px}
+  .options button>small {grid-column:2;grid-row:2;font-size:11px}
+  .packPrice {grid-column:3;grid-row:1 / span 2;display:grid;justify-items:end;align-self:center;border:0;padding:0;margin:0}
+  .packPrice small {font-size:10px}
+  .options button:last-child {grid-column:1}
+  .summary {padding:14px}
+  .filters button {min-height:44px}
+}
+
+/* Keeps exiting cards anchored to the grid while the remaining games move. */
+.grid { position: relative; }
+
+@keyframes settle {
+  from { opacity: .8; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes checkIn {
+  from { transform: scale(.8); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page { --ease-out: cubic-bezier(.22, 1, .36, 1); }
+  .hero h1 { animation: settle 360ms var(--ease-out); }
+  .summary p strong { animation: settle 200ms var(--ease-out); }
+  .options button[aria-pressed=true] .packName i { animation: checkIn 200ms var(--ease-out); }
+
+  .actions a, .summary a, .options button, .filters button, .dialogBody button {
+    transition: background-color 140ms ease-out, border-color 140ms ease-out,
+                box-shadow 180ms ease-out, transform 180ms var(--ease-out);
+  }
+  .actions a span, .summary a span {
+    display:inline-block;
+    transition: transform 180ms var(--ease-out);
+  }
+  .page :is(.actions a, .summary a, .options button, .filters button):active {
+    transform: translateY(1px);
+  }
+  .preview {
+    opacity: 0;
+    transform: translateY(6px) scale(.99);
+    transition: opacity 160ms ease-out, transform 200ms var(--ease-out),
+                display 200ms allow-discrete, overlay 200ms allow-discrete;
+  }
+  .preview[open] { opacity: 1; transform: none; }
+  .preview::backdrop {
+    opacity: 0;
+    transition: opacity 160ms ease-out, display 200ms allow-discrete, overlay 200ms allow-discrete;
+  }
+  .preview[open]::backdrop { opacity: 1; }
+  @starting-style {
+    .preview[open] { opacity: 0; transform: translateY(6px) scale(.99); }
+    .preview[open]::backdrop { opacity: 0; }
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .actions .primary:hover span { transform: translateY(2px); }
+  .summary a:hover span { transform: translateX(3px); }
+  .options button:hover:not(:active) { transform: translateY(-2px); }
+}

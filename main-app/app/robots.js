@@ -7,6 +7,6 @@ export default function robots() {
       disallow: "/api/", // Stops bots from scanning backend code
     },
     // FIXED: Corrected domain spelling so Google can actually find your map!
-    sitemap: "https://playlivetiktok.com/sitemap.xml",
+    sitemap: "https://www.playlivetiktok.com/sitemap.xml",
   };
 }

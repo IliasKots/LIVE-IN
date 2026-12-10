@@ -336,3 +336,9 @@
     font-size: 1.75rem;
   }
 }
+
+/* PlayLive wordmark (icon + name) */
+.brandWordmark { display: block; width: auto; height: clamp(40px, 4.2vw, 52px); }
+@media (min-width: 1921px) { .brandWordmark { height: 72px; } }
+@media (min-width: 3400px) { .brandWordmark { height: 96px; } }
+@media (max-width: 360px) { .brandWordmark { height: 36px; } }

@@ -4,8 +4,12 @@
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
+import { FcGoogle } from "react-icons/fc";
 
+import { signInReturn } from "@/lib/sign-in-return";
 import { createClient } from "@/lib/supabase/client";
+import WalletRule from "../WalletRule";
 import styles from "./sign-in.module.css";
 
 export default function SignInPage() {
@@ -20,7 +24,13 @@ export default function SignInPage() {
 
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(() => {
+    switch (searchParams.get("google")) {
+      case "unavailable": return "Google sign-in is currently unavailable. Please use email and password.";
+      case "incomplete": return "Google sign-in was not completed. Try again or use email and password.";
+      default: return "";
+    }
+  });
   const [message, setMessage] = useState("");
 
   const verified = searchParams.get("verified") === "true";
@@ -90,7 +100,7 @@ export default function SignInPage() {
         return;
       }
 
-      router.push("/launcher/account");
+      router.push(signInReturn(searchParams.get("returnTo")));
       router.refresh();
     } catch (err) {
       console.error("SIGN IN ERROR:", err);
@@ -156,11 +166,12 @@ export default function SignInPage() {
 
   return (
     <main className={styles.page}>
-      <section className={styles.card}>
+      <div className={styles.shell}>
+      <section className={styles.card} aria-labelledby="signin-title">
         <div className={styles.header}>
-          <span className={styles.eyebrow}>PLAYLIVE</span>
+          <Image src="/playlive-icon.png" alt="PlayLive" width={42} height={42}/>
 
-          <h1>Welcome back</h1>
+          <h1 id="signin-title">Welcome back.</h1>
 
           <p>
             Sign in to your PlayLive account to access your
@@ -180,6 +191,12 @@ export default function SignInPage() {
           </div>
         )}
 
+        <form action={"/auth/google?returnTo=" + encodeURIComponent(signInReturn(searchParams.get("returnTo")))} method="post">
+          <button type="submit" className={styles.google} disabled={loading || resending}>
+            <FcGoogle size={20} aria-hidden="true"/> Continue with Google
+          </button>
+        </form>
+        <div className={styles.divider}>or sign in with email</div>
         <form onSubmit={handleSubmit} noValidate>
           <div className={styles.field}>
             <label htmlFor="email">Email address</label>
@@ -247,6 +264,8 @@ export default function SignInPage() {
           </Link>
         </p>
       </section>
+      <WalletRule/>
+      </div>
     </main>
   );
 }

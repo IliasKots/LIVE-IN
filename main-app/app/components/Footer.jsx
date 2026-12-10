@@ -25,13 +25,12 @@ const Footer = () => {
           <div className={styles.brandColumn}>
             <a href="/" className={styles.brand}>
               <Image
-                src="/logo.png"
-                alt="Live In logo"
-                width={46}
-                height={46}
-                className={styles.brandLogo}
+                src="/playlive-wordmark.png"
+                alt="PlayLive"
+                width={900}
+                height={240}
+                className={styles.brandWordmark}
               />
-              <span>Live In</span>
             </a>
 
             <p className={styles.brandDescription}>
@@ -66,7 +65,7 @@ const Footer = () => {
             <h5>Platform</h5>
             <ul>
               <li><a href="/#games">Games</a></li>
-              <li><a href="/#pricing">Pricing</a></li>
+              <li><a href="/#points">Points packs</a></li>
               <li><a href="/access">Access Games</a></li>
               <li><a href="/faq">FAQ</a></li>
               <li><a href="/setup-guide">Setup Guide</a></li> 

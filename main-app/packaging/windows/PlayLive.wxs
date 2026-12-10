@@ -1,0 +1,31 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  
+  
+  <Package Name="PlayLive Launcher" Manufacturer="PlayLive" Version="1.0.1210"
+           UpgradeCode="FFEED3C3-7F7C-4D14-80F9-D4D74FB66C1C" Scope="perUser">
+    <MajorUpgrade DowngradeErrorMessage="A newer PlayLive launcher is already installed."/>
+    <MediaTemplate EmbedCab="yes" CompressionLevel="medium"/>
+    <Icon Id="PlayLiveIcon" SourceFile="$(var.Payload)\PlayLive.exe"/>
+    <Property Id="ARPPRODUCTICON" Value="PlayLiveIcon"/>
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsDir" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="PlayLive Launcher"/>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder"/>
+    <Feature Id="Launcher" Title="PlayLive Launcher">
+      <Files Directory="INSTALLFOLDER" Include="$(var.Payload)\**"/>
+      <Component Id="StartMenu" Directory="ProgramMenuFolder" Guid="52BB8C5D-2B7D-4F84-AF83-62B12A748256">
+        <Shortcut Id="PlayLiveStart" Name="PlayLive Launcher" Target="[INSTALLFOLDER]PlayLive.exe"
+                  WorkingDirectory="INSTALLFOLDER" Icon="PlayLiveIcon"/>
+        <RegistryValue Root="HKCU" Key="Software\PlayLive\Launcher" Name="Installed"
+                       Type="integer" Value="1" KeyPath="yes"/>
+      </Component>
+    </Feature>
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER"/>
+    <UI>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="100" Condition="NOT Installed"/>
+      <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="100" Condition="NOT Installed"/>
+    </UI>
+  </Package>
+</Wix>

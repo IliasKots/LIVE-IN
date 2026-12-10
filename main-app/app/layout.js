@@ -1,7 +1,8 @@
+import { Suspense } from "react";
 import { Montserrat } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Head";
-import ClientLoaderWrapper from "@/app/components/ClientLoaderWrapper"
+
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
@@ -13,7 +14,7 @@ const montserrat = Montserrat({
 // app/layout.js
 
 export const metadata = {
-  metadataBase: new URL("https://playlivetiktok.com"), // Change to your live domain
+  metadataBase: new URL("https://www.playlivetiktok.com"), // Change to your live domain
   title: {
     default: "TikTok LIVE Games | Interactive Games for TikTok Streamers",
     template: "%s | Live In"
@@ -26,17 +27,25 @@ export const metadata = {
     "TikTok LIVE engagement",
     "TikTok gift games",
     "TikTok streamer tools",
-    "TikTok LIVE battles"
+    "TikTok LIVE battles",
+    "partnership",
+    "creator partnerships",
+    "PlayLive points",
+    "TikTok LIVE diamonds"
   ],
   icons: {
-    icon: "/logo.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/playlive-icon.png", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
   alternates: {
     canonical: "/", // Tells Google this is the absolute authority link
   },
   openGraph: {
     type: "website",
-    url: "https://playlivetiktok.com",
+    url: "https://www.playlivetiktok.com",
     title: "Live In - Interactive TikTok Live Games",
     description: "Boost engagement, gifts, and watch time with interactive TikTok LIVE games. Racing, battles, and more.", // Aligned description
     images: [
@@ -60,10 +69,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={montserrat.className}>
-        <ClientLoaderWrapper>
+        
           <Header />
-          {children}
-        </ClientLoaderWrapper>
+          <Suspense fallback={<main aria-busy="true">Loading...</main>}>{children}</Suspense>
+        
       </body>
     </html>
   );

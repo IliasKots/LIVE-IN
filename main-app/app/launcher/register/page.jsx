@@ -1,9 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import Link from "next/link";
-import styles from "./register.module.css";
+import Image from "next/image";
+import { FcGoogle } from "react-icons/fc";
+import WalletRule from "../WalletRule";
+import styles from "../sign-in/sign-in.module.css";
+import registration from "./register.module.css";
 
 export default function RegisterPage() {
   const supabase = createClient();
@@ -19,6 +23,13 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+
+  useEffect(() => {
+    const status = new URLSearchParams(window.location.search).get("google");
+    if (status === "unavailable") setError("Google registration is currently unavailable. You can create an account with email below.");
+    if (status === "incomplete") setError("Google registration was not completed. Please try again.");
+    if (status === "terms") setError("Please accept the terms before continuing with Google.");
+  }, []);
 
   function handleChange(event) {
     const { name, value, type, checked } = event.target;
@@ -97,8 +108,8 @@ export default function RegisterPage() {
   if (success) {
     return (
       <main className={styles.page}>
-        <section className={styles.card}>
-          <div className={styles.icon}>✓</div>
+        <section className={registration.confirmation}>
+          <Image src="/playlive-icon.png" alt="PlayLive" width={42} height={42}/>
 
           <h1>Check your email</h1>
 
@@ -117,17 +128,51 @@ export default function RegisterPage() {
 
   return (
     <main className={styles.page}>
+      <div className={styles.shell}>
       <section className={styles.card}>
         <div className={styles.header}>
-          <span className={styles.eyebrow}>PLAYLIVE</span>
+          <Image src="/playlive-icon.png" alt="PlayLive" width={42} height={42}/>
 
           <h1>Create your account</h1>
 
           <p>
-            Create your PlayLive account to access your games and launcher.
+            Use one account for your launcher and TikTok LIVE games.
           </p>
         </div>
 
+          {error && (
+            <div className={styles.error} role="alert">
+              {error}
+            </div>
+          )}
+        <form action="/auth/google?intent=signup" method="post">
+          <label className={registration.checkbox}>
+            <input
+              name="acceptTerms"
+              type="checkbox"
+              required
+              checked={form.acceptTerms}
+              onChange={handleChange}
+              disabled={loading}
+            />
+
+            <span>
+              I agree to the{" "}
+              <Link href="/Terms-of-service" target="_blank">
+                Terms of Service
+              </Link>{" "}
+              and{" "}
+              <Link href="/Privacy-Policy" target="_blank">
+                Privacy Policy
+              </Link>
+              .
+            </span>
+          </label>
+          <button type="submit" className={styles.google} disabled={loading}>
+            <FcGoogle size={20} aria-hidden="true"/> Sign up with Google
+          </button>
+        </form>
+        <div className={styles.divider}>or create an account with email</div>
         <form onSubmit={handleSubmit} noValidate>
           <div className={styles.field}>
             <label htmlFor="displayName">Display name</label>
@@ -189,33 +234,9 @@ export default function RegisterPage() {
             />
           </div>
 
-          <label className={styles.checkbox}>
-            <input
-              name="acceptTerms"
-              type="checkbox"
-              checked={form.acceptTerms}
-              onChange={handleChange}
-              disabled={loading}
-            />
 
-            <span>
-              I agree to the{" "}
-              <Link href="/Terms-of-service" target="_blank">
-                Terms of Service
-              </Link>{" "}
-              and{" "}
-              <Link href="/Privacy-Policy" target="_blank">
-                Privacy Policy
-              </Link>
-              .
-            </span>
-          </label>
 
-          {error && (
-            <div className={styles.error} role="alert">
-              {error}
-            </div>
-          )}
+
 
           <button
             type="submit"
@@ -231,6 +252,8 @@ export default function RegisterPage() {
           <Link href="/launcher/sign-in">Sign in</Link>
         </p>
       </section>
+      <WalletRule/>
+      </div>
     </main>
   );
 }
