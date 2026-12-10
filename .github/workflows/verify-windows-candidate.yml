@@ -4,7 +4,7 @@ on:
     branches: [qa/windows-installer-1.0.1210]
     paths: [.github/workflows/verify-windows-candidate.yml]
 permissions:
-  contents: read
+  contents: write
 jobs:
   install-repair-uninstall:
     runs-on: windows-2022
@@ -16,6 +16,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $msi = Join-Path $env:RUNNER_TEMP 'PlayLive.msi'
+          # GitHub requires contributor access to download an unpublished release. Only this step receives the token.
           curl.exe --fail --silent --show-error --location -H "Authorization: Bearer $env:GH_TOKEN" -H "Accept: application/octet-stream" -o $msi https://api.github.com/repos/IliasKots/LIVE-IN/releases/assets/860605768
           if ($LASTEXITCODE) { throw 'Could not download the draft asset' }
           if ((Get-FileHash $msi).Hash -ne '61bb676131a78c22f94548b9d484efb1500777b74791667ddabf02c81b41df29') { throw 'Candidate checksum mismatch' }
