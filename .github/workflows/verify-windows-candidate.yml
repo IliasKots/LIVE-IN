@@ -1,0 +1,41 @@
+name: Verify Windows installer candidate
+on:
+  push:
+    branches: [qa/windows-installer-1.0.1210]
+    paths: [.github/workflows/verify-windows-candidate.yml]
+permissions:
+  contents: read
+jobs:
+  install-repair-uninstall:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - name: Fetch and verify the unpublished candidate
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $msi = Join-Path $env:RUNNER_TEMP 'PlayLive.msi'
+          curl.exe --fail --silent --show-error --location -H "Authorization: Bearer $env:GH_TOKEN" -H "Accept: application/octet-stream" -o $msi https://api.github.com/repos/IliasKots/LIVE-IN/releases/assets/860605768
+          if ($LASTEXITCODE) { throw 'Could not download the draft asset' }
+          if ((Get-FileHash $msi).Hash -ne '61bb676131a78c22f94548b9d484efb1500777b74791667ddabf02c81b41df29') { throw 'Candidate checksum mismatch' }
+      - name: Install, repair and remove the candidate on clean Windows
+        shell: pwsh
+        run: |
+          $msi = Join-Path $env:RUNNER_TEMP 'PlayLive.msi'
+          $dir = Join-Path $env:LOCALAPPDATA 'Programs\PlayLive Launcher'
+          $exe = Join-Path $dir 'PlayLive.exe'
+          if (Test-Path $dir) { throw 'The launcher was already installed' }
+          function Run-Msi($action) {
+            $proc = Start-Process msiexec.exe -ArgumentList "$action `"$msi`" /qn /norestart" -WindowStyle Hidden -Wait -PassThru
+            if ($proc.ExitCode -ne 0) { throw "Windows Installer returned $($proc.ExitCode) for $action" }
+          }
+          Run-Msi '/i'
+          if (!(Test-Path $exe)) { throw 'PlayLive.exe was missing after installation' }
+          $scene = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes((Join-Path $dir 'PlayLive_Data\level0')))
+          if (!$scene.Contains('https://www.playlivetiktok.com/launcher/points') -or $scene.Contains('git-staging')) { throw 'Unexpected environment in the installed scene' }
+          $hash = (Get-FileHash $exe).Hash
+          Run-Msi '/fa'
+          if ((Get-FileHash $exe).Hash -ne $hash) { throw 'Unexpected executable after repair' }
+          Run-Msi '/x'
+          if (Test-Path $exe) { throw 'Uninstall left the executable installed' }
