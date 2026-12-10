@@ -17,7 +17,7 @@ export default function DownloadPage() {
         <Image src="/playlive-icon.png" alt="" width={64} height={64} />
         <h1 id="download-title">Download PlayLive</h1>
         <p className={s.intro}>Choose a game, connect your TikTok LIVE, and give your viewers the controls.</p>
-        <InstallerLink />
+        <InstallerLink draftHref={process.env.VERCEL_ENV === "preview" ? process.env.PLAYLIVE_INSTALLER_DRAFT_URL : null} />
         <p className={s.details}>{launcherDownload.details}</p>
         <p className={s.details}>Version {launcherDownload.version}</p>
       </div>
